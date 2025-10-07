@@ -1,0 +1,126 @@
+// Città principali della provincia di Padova
+export interface Citta {
+  nome: string;
+  cap: string;
+  lat: number;
+  lon: number;
+}
+
+export const CITTA_PADOVA: Citta[] = [
+  { nome: "Padova", cap: "35100", lat: 45.4167, lon: 11.8667 },
+  { nome: "Abano Terme", cap: "35031", lat: 45.3500, lon: 11.7833 },
+  { nome: "Agna", cap: "35021", lat: 45.1667, lon: 11.9667 },
+  { nome: "Albignasego", cap: "35020", lat: 45.3333, lon: 11.8667 },
+  { nome: "Anguillara Veneta", cap: "35022", lat: 45.1333, lon: 11.8833 },
+  { nome: "Arquà Petrarca", cap: "35032", lat: 45.2667, lon: 11.7167 },
+  { nome: "Arre", cap: "35020", lat: 45.2167, lon: 11.9167 },
+  { nome: "Arzergrande", cap: "35020", lat: 45.2667, lon: 12.0167 },
+  { nome: "Bagnoli di Sopra", cap: "35023", lat: 45.1833, lon: 11.8833 },
+  { nome: "Baone", cap: "35030", lat: 45.2500, lon: 11.6833 },
+  { nome: "Barbona", cap: "35040", lat: 45.1000, lon: 11.7000 },
+  { nome: "Battaglia Terme", cap: "35041", lat: 45.2833, lon: 11.7833 },
+  { nome: "Boara Pisani", cap: "35040", lat: 45.1000, lon: 11.7833 },
+  { nome: "Borgoricco", cap: "35010", lat: 45.5333, lon: 11.9667 },
+  { nome: "Bovolenta", cap: "35024", lat: 45.2667, lon: 11.9333 },
+  { nome: "Brugine", cap: "35020", lat: 45.3000, lon: 11.9833 },
+  { nome: "Cadoneghe", cap: "35010", lat: 45.4500, lon: 11.9167 },
+  { nome: "Campodarsego", cap: "35011", lat: 45.5000, lon: 11.9167 },
+  { nome: "Campodoro", cap: "35020", lat: 45.4833, lon: 11.7500 },
+  { nome: "Camposampiero", cap: "35012", lat: 45.5667, lon: 11.9333 },
+  { nome: "Candiana", cap: "35020", lat: 45.2167, lon: 11.9500 },
+  { nome: "Carceri", cap: "35040", lat: 45.1833, lon: 11.6167 },
+  { nome: "Carmignano di Brenta", cap: "35010", lat: 45.6333, lon: 11.7000 },
+  { nome: "Cartura", cap: "35025", lat: 45.2667, lon: 11.8500 },
+  { nome: "Casale di Scodosia", cap: "35040", lat: 45.1833, lon: 11.4667 },
+  { nome: "Casalserugo", cap: "35020", lat: 45.3167, lon: 11.9167 },
+  { nome: "Castelbaldo", cap: "35040", lat: 45.1167, lon: 11.4500 },
+  { nome: "Cervarese Santa Croce", cap: "35030", lat: 45.4167, lon: 11.6833 },
+  { nome: "Cinto Euganeo", cap: "35030", lat: 45.2833, lon: 11.6667 },
+  { nome: "Cittadella", cap: "35013", lat: 45.6500, lon: 11.7833 },
+  { nome: "Codevigo", cap: "35020", lat: 45.2667, lon: 12.1000 },
+  { nome: "Conselve", cap: "35026", lat: 45.2167, lon: 11.8667 },
+  { nome: "Correzzola", cap: "35020", lat: 45.2333, lon: 12.0667 },
+  { nome: "Curtarolo", cap: "35010", lat: 45.5167, lon: 11.8333 },
+  { nome: "Este", cap: "35042", lat: 45.2167, lon: 11.6667 },
+  { nome: "Fontaniva", cap: "35014", lat: 45.6333, lon: 11.7500 },
+  { nome: "Galliera Veneta", cap: "35015", lat: 45.6667, lon: 11.8167 },
+  { nome: "Galzignano Terme", cap: "35030", lat: 45.3000, lon: 11.7167 },
+  { nome: "Gazzo", cap: "35010", lat: 45.5833, lon: 11.7000 },
+  { nome: "Grantorto", cap: "35010", lat: 45.6000, lon: 11.7333 },
+  { nome: "Granze", cap: "35040", lat: 45.1500, lon: 11.7167 },
+  { nome: "Legnaro", cap: "35020", lat: 45.3333, lon: 11.9667 },
+  { nome: "Limena", cap: "35010", lat: 45.4667, lon: 11.8500 },
+  { nome: "Loreggia", cap: "35010", lat: 45.6000, lon: 11.9167 },
+  { nome: "Lozzo Atestino", cap: "35034", lat: 45.2833, lon: 11.6167 },
+  { nome: "Maserà di Padova", cap: "35020", lat: 45.3167, lon: 11.8667 },
+  { nome: "Masi", cap: "35040", lat: 45.1167, lon: 11.5000 },
+  { nome: "Massanzago", cap: "35010", lat: 45.5500, lon: 12.0000 },
+  { nome: "Megliadino San Fidenzio", cap: "35040", lat: 45.2167, lon: 11.5167 },
+  { nome: "Megliadino San Vitale", cap: "35040", lat: 45.2000, lon: 11.5167 },
+  { nome: "Merlara", cap: "35040", lat: 45.1333, lon: 11.4333 },
+  { nome: "Mestrino", cap: "35035", lat: 45.4500, lon: 11.7500 },
+  { nome: "Monselice", cap: "35043", lat: 45.2333, lon: 11.7500 },
+  { nome: "Montagnana", cap: "35044", lat: 45.2333, lon: 11.4667 },
+  { nome: "Montegrotto Terme", cap: "35036", lat: 45.3333, lon: 11.7833 },
+  { nome: "Noventa Padovana", cap: "35027", lat: 45.4167, lon: 11.9500 },
+  { nome: "Ospedaletto Euganeo", cap: "35045", lat: 45.2167, lon: 11.6000 },
+  { nome: "Padova", cap: "35100", lat: 45.4167, lon: 11.8667 },
+  { nome: "Pernumia", cap: "35020", lat: 45.2500, lon: 11.7833 },
+  { nome: "Piacenza d'Adige", cap: "35040", lat: 45.1333, lon: 11.5500 },
+  { nome: "Piazzola sul Brenta", cap: "35016", lat: 45.5500, lon: 11.7833 },
+  { nome: "Piombino Dese", cap: "35017", lat: 45.6000, lon: 11.8333 },
+  { nome: "Piove di Sacco", cap: "35028", lat: 45.3000, lon: 12.0333 },
+  { nome: "Polverara", cap: "35020", lat: 45.3000, lon: 11.9500 },
+  { nome: "Ponso", cap: "35040", lat: 45.1833, lon: 11.5833 },
+  { nome: "Ponte San Nicolò", cap: "35020", lat: 45.3667, lon: 11.9167 },
+  { nome: "Pontelongo", cap: "35029", lat: 45.2500, lon: 12.0167 },
+  { nome: "Pozzonovo", cap: "35020", lat: 45.2000, lon: 11.7833 },
+  { nome: "Rovolon", cap: "35030", lat: 45.3667, lon: 11.6500 },
+  { nome: "Rubano", cap: "35030", lat: 45.4167, lon: 11.7833 },
+  { nome: "Saccolongo", cap: "35030", lat: 45.3833, lon: 11.7500 },
+  { nome: "Saletto", cap: "35040", lat: 45.2167, lon: 11.5333 },
+  { nome: "San Giorgio delle Pertiche", cap: "35010", lat: 45.5333, lon: 11.9000 },
+  { nome: "San Giorgio in Bosco", cap: "35010", lat: 45.5833, lon: 11.8167 },
+  { nome: "San Martino di Lupari", cap: "35018", lat: 45.6500, lon: 11.8500 },
+  { nome: "San Pietro in Gu", cap: "35010", lat: 45.6167, lon: 11.6667 },
+  { nome: "San Pietro Viminario", cap: "35020", lat: 45.2500, lon: 11.8167 },
+  { nome: "Santa Giustina in Colle", cap: "35010", lat: 45.5667, lon: 11.9000 },
+  { nome: "Santa Margherita d'Adige", cap: "35040", lat: 45.2167, lon: 11.5500 },
+  { nome: "Sant'Angelo di Piove di Sacco", cap: "35020", lat: 45.3333, lon: 12.0000 },
+  { nome: "Sant'Elena", cap: "35040", lat: 45.1833, lon: 11.7167 },
+  { nome: "Sant'Urbano", cap: "35040", lat: 45.1167, lon: 11.6500 },
+  { nome: "Saonara", cap: "35020", lat: 45.3667, lon: 11.9833 },
+  { nome: "Selvazzano Dentro", cap: "35030", lat: 45.3833, lon: 11.7833 },
+  { nome: "Solesino", cap: "35047", lat: 45.1833, lon: 11.7500 },
+  { nome: "Stanghella", cap: "35048", lat: 45.1333, lon: 11.7500 },
+  { nome: "Teolo", cap: "35037", lat: 45.3500, lon: 11.6667 },
+  { nome: "Terrassa Padovana", cap: "35020", lat: 45.2500, lon: 11.9000 },
+  { nome: "Tombolo", cap: "35019", lat: 45.6500, lon: 11.8167 },
+  { nome: "Torreglia", cap: "35038", lat: 45.3333, lon: 11.7333 },
+  { nome: "Trebaseleghe", cap: "35010", lat: 45.5833, lon: 12.0500 },
+  { nome: "Tribano", cap: "35020", lat: 45.2167, lon: 11.8333 },
+  { nome: "Urbana", cap: "35040", lat: 45.1833, lon: 11.4500 },
+  { nome: "Veggiano", cap: "35030", lat: 45.4500, lon: 11.7167 },
+  { nome: "Vescovana", cap: "35040", lat: 45.1333, lon: 11.7167 },
+  { nome: "Vighizzolo d'Este", cap: "35040", lat: 45.1833, lon: 11.6333 },
+  { nome: "Vigodarzere", cap: "35010", lat: 45.4500, lon: 11.8833 },
+  { nome: "Vigonza", cap: "35010", lat: 45.4500, lon: 11.9833 },
+  { nome: "Villa del Conte", cap: "35010", lat: 45.5833, lon: 11.8500 },
+  { nome: "Villa Estense", cap: "35040", lat: 45.1667, lon: 11.6667 },
+  { nome: "Villafranca Padovana", cap: "35010", lat: 45.4833, lon: 11.8000 },
+  { nome: "Villanova di Camposampiero", cap: "35010", lat: 45.4833, lon: 11.9667 },
+  { nome: "Vo'", cap: "35030", lat: 45.3333, lon: 11.6333 }
+];
+
+// Funzioni helper per la provincia di Padova
+export const getCittaByName = (nome: string): Citta | undefined => {
+  return CITTA_PADOVA.find(citta => citta.nome.toLowerCase() === nome.toLowerCase());
+};
+
+export const getCittaByCap = (cap: string): Citta | undefined => {
+  return CITTA_PADOVA.find(citta => citta.cap === cap);
+};
+
+export const getAllCittaNames = (): string[] => {
+  return CITTA_PADOVA.map(citta => citta.nome);
+};

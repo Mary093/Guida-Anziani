@@ -1,0 +1,287 @@
+/**
+ * osm.css
+ * 
+ * Stili per lista risultati OpenStreetMap.
+ * Include header, badge, stati (loading/error/idle), e item list.
+ */
+
+/* ============================================
+   SEZIONE OSM
+   ============================================ */
+
+.trova-osm {
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* ============================================
+   HEADER OSM
+   ============================================ */
+
+.trova-osm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.trova-osm-header h2 {
+  color: var(--trova-text-primary);
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.trova-osm-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.trova-osm-badge {
+  background: var(--badge-osm);
+  color: var(--badge-osm-text);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* ============================================
+   STATI OSM
+   ============================================ */
+
+.trova-osm-state {
+  font-size: 0.95rem;
+  color: var(--trova-text-primary);
+  opacity: 0.85;
+}
+
+.trova-osm-error {
+  color: var(--trova-error);
+}
+
+.trova-osm-note {
+  font-size: 0.8rem;
+  color: var(--trova-text-primary);
+  font-weight: 500;
+}
+
+/* ============================================
+   LISTA OSM
+   ============================================ */
+
+.trova-osm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.trova-osm-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--button-bg);
+  color: var(--button-fg);
+  overflow: hidden;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.trova-osm-item.is-active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--badge-primary);
+}
+
+.trova-osm-button {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+}
+
+.trova-osm-button:focus-visible {
+  outline: 3px solid rgba(78, 161, 255, 0.35);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   CONTENUTO ITEM OSM
+   ============================================ */
+
+.trova-osm-main {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.trova-osm .trova-osm-main strong {
+  color: var(--trova-text-primary);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.trova-osm-tag {
+  background: var(--badge-tag);
+  color: var(--primary);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.trova-osm .trova-osm-address {
+  color: var(--trova-text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.trova-osm-details {
+  margin: var(--spacing-sm) 0;
+  font-size: 0.85rem;
+}
+
+.trova-osm .trova-osm-details div {
+  margin: 0.2rem 0;
+  color: var(--trova-text-primary);
+}
+
+.trova-osm .trova-osm-details strong {
+  color: var(--trova-text-primary);
+  font-weight: 600;
+}
+
+.trova-osm-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+
+.trova-osm .trova-osm-actions a {
+  color: var(--trova-link);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+/* ============================================
+   EMPTY STATE OSM (Stato vuoto OpenStreetMap)
+   ============================================ */
+
+.trova-osm-empty {
+  text-align: center;
+  padding: 2rem var(--spacing-lg);
+  background: rgba(0, 128, 128, 0.03);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--badge-osm-text);
+}
+
+.trova-osm-empty-icon {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-sm);
+  opacity: 0.4;
+  line-height: 1;
+}
+
+.trova-osm-empty-text {
+  font-size: 0.9rem;
+  color: var(--trova-text-secondary);
+  line-height: 1.5;
+}
+
+.trova-osm-empty-hint {
+  font-size: 0.85rem;
+  color: var(--trova-text-muted);
+  margin-top: var(--spacing-sm);
+  font-style: italic;
+}
+
+/* ============================================
+   SKELETON LOADING OSM
+   ============================================ */
+
+.trova-osm-skeleton {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.trova-osm-skeleton-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  background: var(--button-bg);
+  animation: skeleton-pulse 1.5s ease-in-out 3;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trova-osm-skeleton-item {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* ============================================
+   PROGRESS BAR (Caricamento API)
+   ============================================ */
+
+.trova-progress-container {
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-top: var(--spacing-sm);
+  position: relative;
+}
+
+.trova-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg,
+      var(--trova-link),
+      var(--categoria-asl),
+      var(--trova-link));
+  background-size: 200% 100%;
+  animation: progress-slide 1.5s ease-in-out 10;
+  border-radius: var(--radius-full);
+  transform-origin: left;
+  will-change: transform, background-position;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trova-progress-bar {
+    animation: none;
+    background: var(--trova-link);
+  }
+}
+
+@keyframes progress-slide {
+  0% {
+    transform: translateX(-100%) scaleX(0.3);
+    background-position: 0% 50%;
+  }
+
+  50% {
+    transform: translateX(0%) scaleX(0.7);
+    background-position: 100% 50%;
+  }
+
+  100% {
+    transform: translateX(100%) scaleX(0.3);
+    background-position: 0% 50%;
+  }
+}

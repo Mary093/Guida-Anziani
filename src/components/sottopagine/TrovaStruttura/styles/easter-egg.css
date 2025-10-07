@@ -1,0 +1,186 @@
+/**
+ * easter-egg.css
+ * 
+ * Stili per Easter Egg "Elenco Comuni".
+ * Include button nascosto, modal overlay, animations.
+ */
+
+/* ============================================
+   BUTTON EASTER EGG
+   ============================================ */
+
+.easter-egg-button-container {
+  text-align: center;
+  margin: var(--spacing-lg) 0;
+  padding: var(--spacing-md) 0;
+  opacity: 0.6;
+  transition: opacity var(--transition-normal);
+}
+
+.easter-egg-button-container:hover {
+  opacity: 1;
+}
+
+.easter-egg-button {
+  font-size: 0.75rem;
+  padding: 0.4rem 0.8rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--trova-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  font-weight: 500;
+}
+
+.easter-egg-button:hover {
+  color: var(--trova-primary);
+  border-color: var(--trova-primary);
+  background: var(--trova-primary-light);
+  transform: translateY(-1px);
+}
+
+.easter-egg-button:active {
+  transform: scale(0.98);
+}
+
+/* ============================================
+   MODAL OVERLAY
+   ============================================ */
+
+.easter-egg-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  padding: var(--spacing-md);
+  animation: fadeIn var(--transition-normal) ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateZ(0);
+    /* GPU acceleration */
+  }
+
+  to {
+    opacity: 1;
+    transform: translateZ(0);
+  }
+}
+
+/* ============================================
+   MODAL CONTENT
+   ============================================ */
+
+.easter-egg-modal-content {
+  background-color: white;
+  border-radius: var(--radius-md);
+  max-width: 1200px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp var(--transition-slow) ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translate3d(0, 20px, 0);
+    /* GPU acceleration con translate3d */
+    opacity: 0;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY: REDUCED MOTION
+   ============================================ */
+
+/* Riduce animazioni per utenti con preferenze accessibilità */
+@media (prefers-reduced-motion: reduce) {
+
+  .easter-egg-modal-overlay,
+  .easter-egg-modal-content,
+  .easter-egg-button {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  @keyframes fadeIn {
+
+    from,
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes slideUp {
+
+    from,
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
+
+/* ============================================
+   CLOSE BUTTON
+   ============================================ */
+
+.easter-egg-close-button {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  font-size: 1.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: calc(var(--z-modal) + 1);
+  color: #666;
+  font-weight: bold;
+  padding: 0.25rem var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-normal);
+}
+
+.easter-egg-close-button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #333;
+}
+
+.easter-egg-close-button:active {
+  transform: scale(0.95);
+}
+
+/* ============================================
+   RESPONSIVE EASTER EGG
+   ============================================ */
+
+@media (max-width: 768px) {
+  .easter-egg-modal-content {
+    max-height: 95vh;
+    margin: var(--spacing-sm);
+  }
+
+  .easter-egg-close-button {
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    font-size: 1.25rem;
+  }
+}

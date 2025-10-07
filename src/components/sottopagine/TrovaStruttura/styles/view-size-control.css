@@ -1,0 +1,141 @@
+/**
+ * view-size-control.css
+ * 
+ * Stili per il controllo dimensioni vista (mappa/risultati)
+ */
+
+/* ============================================
+   CONTAINER PRINCIPALE
+   ============================================ */
+
+.view-size-control {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-md);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Quando il controllo è nella sezione mappa */
+.trova-map-section .view-size-control {
+  margin-bottom: var(--spacing-md);
+}
+
+/* ============================================
+   LABEL
+   ============================================ */
+
+.view-size-label {
+  font-weight: 600;
+  color: var(--trova-text-primary);
+  font-size: 0.95rem;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* ============================================
+   GRUPPO PULSANTI
+   ============================================ */
+
+.view-size-buttons {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   PULSANTI DIMENSIONI
+   ============================================ */
+
+.view-size-button {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--background);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--trova-text-secondary);
+}
+
+.view-size-button:hover {
+  border-color: var(--trova-primary);
+  background: var(--trova-primary-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.view-size-button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.view-size-button.active {
+  background: var(--trova-primary);
+  border-color: var(--trova-primary);
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 115, 230, 0.3);
+}
+
+.view-size-button:focus-visible {
+  outline: 2px solid var(--trova-primary);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   ICONE E TESTO
+   ============================================ */
+
+.view-size-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.view-size-text {
+  line-height: 1;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+
+  /* Nascondi view size control su tablet/mobile */
+  .view-size-control {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .view-size-control {
+    display: none;
+  }
+}
+
+/* ============================================
+   PREFERS REDUCED MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .view-size-button {
+    transition: none;
+  }
+
+  .view-size-button:hover {
+    transform: none;
+  }
+
+  .view-size-button:active {
+    transform: none;
+  }
+}

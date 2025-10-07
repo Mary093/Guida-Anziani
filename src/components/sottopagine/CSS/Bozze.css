@@ -1,0 +1,87 @@
+.section .title {
+    font-size: 30px;
+    margin-bottom: 30px !important;
+}
+
+.section .subtitle {
+    font-size: 1.15rem;
+    color: #333;
+    margin-top: 10px !important;
+    margin-bottom: 30px !important;
+}
+
+.button.is-info.is-outlined {
+    color: white;
+    border-color: #007bff;
+    background-color: #007bff;
+    transition: all 0.2s ease-in-out;
+}
+
+.button.is-info.is-outlined:hover {
+    color: #fff;
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+/* Pulsante 'Elimina'  */
+.button.is-danger.is-outlined {
+    color: white;
+    border-color: #ff3860;
+    background-color: red;
+    transition: all 0.2s ease-in-out;
+}
+
+.button.is-danger.is-outlined:hover {
+    color: #fff;
+    background-color: #ff3860;
+    border-color: #ff3860;
+}
+
+/* Stile per la singola riga della bozza  */
+.draft-item {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.draft-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+/* Titolo della singola bozza */
+.draft-title {
+    color: #1a1a1a !important;
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* Informazioni della bozza (modulo e data) */
+.draft-info {
+    color: #4a4a4a !important;
+    font-size: 0.875rem !important;
+    line-height: 1.5;
+}
+
+/* Notification per "Nessuna bozza salvata" */
+.notification {
+    background-color: #fff !important;
+    color: #111827 !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 8px !important;
+}
+
+.notification.is-warning {
+    background-color: #fffbeb !important;
+    color: #92400e !important;
+    border: 1px solid #fcd34d !important;
+}
+
+/* Box per le bozze esistenti */
+.box {
+    background-color: #fff !important;
+    color: #111827 !important;
+    border: 1px solid #e5e7eb !important;
+}

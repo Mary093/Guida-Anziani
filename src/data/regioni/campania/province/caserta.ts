@@ -1,0 +1,126 @@
+// Città della provincia di Caserta
+export interface Citta {
+  nome: string;
+  cap: string;
+  lat: number;
+  lon: number;
+}
+
+export const CITTA_CASERTA: Citta[] = [
+  { nome: "Caserta", cap: "81100", lat: 41.0667, lon: 14.3333 },
+  { nome: "Ailano", cap: "81010", lat: 41.3833, lon: 14.2000 },
+  { nome: "Alife", cap: "81011", lat: 41.3333, lon: 14.3333 },
+  { nome: "Alvignano", cap: "81012", lat: 41.2500, lon: 14.3333 },
+  { nome: "Arienzo", cap: "81021", lat: 41.0167, lon: 14.5000 },
+  { nome: "Aversa", cap: "81031", lat: 40.9667, lon: 14.2000 },
+  { nome: "Baia e Latina", cap: "81010", lat: 41.3000, lon: 14.2500 },
+  { nome: "Bellona", cap: "81041", lat: 41.1667, lon: 14.2333 },
+  { nome: "Caianello", cap: "81059", lat: 41.3000, lon: 14.0833 },
+  { nome: "Caiazzo", cap: "81013", lat: 41.1833, lon: 14.3667 },
+  { nome: "Calvi Risorta", cap: "81042", lat: 41.2000, lon: 14.1333 },
+  { nome: "Camigliano", cap: "81057", lat: 41.1833, lon: 14.2167 },
+  { nome: "Cancello ed Arnone", cap: "81030", lat: 41.0667, lon: 14.0167 },
+  { nome: "Capodrise", cap: "81020", lat: 41.0500, lon: 14.3000 },
+  { nome: "Capriati a Volturno", cap: "81014", lat: 41.4667, lon: 14.1500 },
+  { nome: "Capua", cap: "81043", lat: 41.1000, lon: 14.2167 },
+  { nome: "Carinaro", cap: "81032", lat: 40.9833, lon: 14.2167 },
+  { nome: "Carinola", cap: "81030", lat: 41.1833, lon: 13.9833 },
+  { nome: "Casagiove", cap: "81022", lat: 41.0833, lon: 14.3000 },
+  { nome: "Casal di Principe", cap: "81033", lat: 41.0000, lon: 14.1333 },
+  { nome: "Casaluce", cap: "81030", lat: 41.0000, lon: 14.2000 },
+  { nome: "Casapulla", cap: "81020", lat: 41.0667, lon: 14.2833 },
+  { nome: "Caserta", cap: "81100", lat: 41.0667, lon: 14.3333 },
+  { nome: "Castel Campagnano", cap: "81010", lat: 41.1833, lon: 14.4500 },
+  { nome: "Castel di Sasso", cap: "81040", lat: 41.2000, lon: 14.2833 },
+  { nome: "Castel Morrone", cap: "81020", lat: 41.1167, lon: 14.3500 },
+  { nome: "Castel Volturno", cap: "81030", lat: 41.0333, lon: 13.9167 },
+  { nome: "Castello del Matese", cap: "81010", lat: 41.3667, lon: 14.3667 },
+  { nome: "Cellole", cap: "81030", lat: 41.2000, lon: 13.8500 },
+  { nome: "Cervino", cap: "81023", lat: 41.0500, lon: 14.4167 },
+  { nome: "Cesa", cap: "81030", lat: 40.9667, lon: 14.2333 },
+  { nome: "Ciorlano", cap: "81010", lat: 41.4500, lon: 14.1500 },
+  { nome: "Conca della Campania", cap: "81044", lat: 41.3333, lon: 13.9833 },
+  { nome: "Curti", cap: "81040", lat: 41.0667, lon: 14.2667 },
+  { nome: "Dragoni", cap: "81010", lat: 41.2667, lon: 14.3000 },
+  { nome: "Falciano del Massico", cap: "81030", lat: 41.1333, lon: 13.9500 },
+  { nome: "Fontegreca", cap: "81010", lat: 41.4500, lon: 14.1833 },
+  { nome: "Formicola", cap: "81040", lat: 41.2167, lon: 14.2333 },
+  { nome: "Francolise", cap: "81050", lat: 41.1833, lon: 14.0500 },
+  { nome: "Frignano", cap: "81030", lat: 40.9833, lon: 14.1833 },
+  { nome: "Gallo Matese", cap: "81010", lat: 41.4667, lon: 14.2167 },
+  { nome: "Galluccio", cap: "81044", lat: 41.3500, lon: 13.9500 },
+  { nome: "Giano Vetusto", cap: "81042", lat: 41.2000, lon: 14.1833 },
+  { nome: "Gioia Sannitica", cap: "81010", lat: 41.3000, lon: 14.4500 },
+  { nome: "Grazzanise", cap: "81046", lat: 41.0833, lon: 14.1000 },
+  { nome: "Gricignano di Aversa", cap: "81030", lat: 40.9833, lon: 14.2333 },
+  { nome: "Letino", cap: "81010", lat: 41.4500, lon: 14.2500 },
+  { nome: "Liberi", cap: "81010", lat: 41.2167, lon: 14.2833 },
+  { nome: "Lusciano", cap: "81030", lat: 40.9667, lon: 14.1833 },
+  { nome: "Macerata Campania", cap: "81047", lat: 41.0667, lon: 14.2667 },
+  { nome: "Maddaloni", cap: "81024", lat: 41.0333, lon: 14.3833 },
+  { nome: "Marcianise", cap: "81025", lat: 41.0333, lon: 14.3000 },
+  { nome: "Marzano Appio", cap: "81035", lat: 41.3167, lon: 14.0333 },
+  { nome: "Mignano Monte Lungo", cap: "81049", lat: 41.4000, lon: 13.9833 },
+  { nome: "Mondragone", cap: "81034", lat: 41.1167, lon: 13.8833 },
+  { nome: "Orta di Atella", cap: "81030", lat: 40.9667, lon: 14.2667 },
+  { nome: "Parete", cap: "81030", lat: 40.9500, lon: 14.1667 },
+  { nome: "Pastorano", cap: "81050", lat: 41.1833, lon: 14.2000 },
+  { nome: "Piana di Monte Verna", cap: "81013", lat: 41.1667, lon: 14.3333 },
+  { nome: "Piedimonte Matese", cap: "81016", lat: 41.3500, lon: 14.3667 },
+  { nome: "Pietramelara", cap: "81051", lat: 41.2667, lon: 14.1833 },
+  { nome: "Pietravairano", cap: "81052", lat: 41.3333, lon: 14.1667 },
+  { nome: "Pignataro Maggiore", cap: "81052", lat: 41.2000, lon: 14.1667 },
+  { nome: "Pontelatone", cap: "81040", lat: 41.1833, lon: 14.2500 },
+  { nome: "Portico di Caserta", cap: "81050", lat: 41.0667, lon: 14.2833 },
+  { nome: "Prata Sannita", cap: "81010", lat: 41.4333, lon: 14.2000 },
+  { nome: "Pratella", cap: "81010", lat: 41.4000, lon: 14.1833 },
+  { nome: "Presenzano", cap: "81050", lat: 41.3833, lon: 14.0833 },
+  { nome: "Raviscanina", cap: "81017", lat: 41.3667, lon: 14.2500 },
+  { nome: "Recale", cap: "81020", lat: 41.0500, lon: 14.3000 },
+  { nome: "Riardo", cap: "81053", lat: 41.2667, lon: 14.1500 },
+  { nome: "Rocca d'Evandro", cap: "81040", lat: 41.3833, lon: 13.8833 },
+  { nome: "Roccamonfina", cap: "81035", lat: 41.2833, lon: 13.9833 },
+  { nome: "Roccaromana", cap: "81051", lat: 41.2667, lon: 14.2167 },
+  { nome: "Rocchetta e Croce", cap: "81010", lat: 41.2333, lon: 14.1667 },
+  { nome: "Ruviano", cap: "81010", lat: 41.2167, lon: 14.4000 },
+  { nome: "San Cipriano d'Aversa", cap: "81036", lat: 40.9833, lon: 14.1333 },
+  { nome: "San Felice a Cancello", cap: "81027", lat: 41.0167, lon: 14.4167 },
+  { nome: "San Gregorio Matese", cap: "81010", lat: 41.3833, lon: 14.3667 },
+  { nome: "San Marcellino", cap: "81030", lat: 40.9833, lon: 14.1833 },
+  { nome: "San Nicola la Strada", cap: "81020", lat: 41.0500, lon: 14.3333 },
+  { nome: "San Pietro Infine", cap: "81049", lat: 41.4500, lon: 13.9500 },
+  { nome: "San Potito Sannitico", cap: "81010", lat: 41.3333, lon: 14.4000 },
+  { nome: "San Prisco", cap: "81054", lat: 41.0833, lon: 14.2667 },
+  { nome: "San Tammaro", cap: "81050", lat: 41.0833, lon: 14.2167 },
+  { nome: "Sant'Angelo d'Alife", cap: "81017", lat: 41.3500, lon: 14.2667 },
+  { nome: "Sant'Arpino", cap: "81030", lat: 40.9667, lon: 14.2500 },
+  { nome: "Santa Maria a Vico", cap: "81028", lat: 41.0333, lon: 14.4833 },
+  { nome: "Santa Maria Capua Vetere", cap: "81055", lat: 41.0833, lon: 14.2500 },
+  { nome: "Santa Maria la Fossa", cap: "81030", lat: 41.1000, lon: 14.1333 },
+  { nome: "Sessa Aurunca", cap: "81037", lat: 41.2333, lon: 13.9333 },
+  { nome: "Sparanise", cap: "81056", lat: 41.1833, lon: 14.1000 },
+  { nome: "Succivo", cap: "81030", lat: 40.9667, lon: 14.2500 },
+  { nome: "Teano", cap: "81057", lat: 41.2500, lon: 14.0667 },
+  { nome: "Teverola", cap: "81030", lat: 40.9833, lon: 14.2000 },
+  { nome: "Tora e Piccilli", cap: "81044", lat: 41.3333, lon: 14.0167 },
+  { nome: "Trentola-Ducenta", cap: "81038", lat: 40.9833, lon: 14.1833 },
+  { nome: "Vairano Patenora", cap: "81058", lat: 41.3333, lon: 14.1333 },
+  { nome: "Valle Agricola", cap: "81010", lat: 41.4167, lon: 14.2500 },
+  { nome: "Valle di Maddaloni", cap: "81020", lat: 41.0833, lon: 14.4167 },
+  { nome: "Villa di Briano", cap: "81030", lat: 40.9833, lon: 14.1667 },
+  { nome: "Villa Literno", cap: "81039", lat: 41.0167, lon: 14.0667 },
+  { nome: "Vitulazio", cap: "81041", lat: 41.1667, lon: 14.2167 }
+];
+
+// Funzioni helper per la provincia di Caserta
+export const getCittaByName = (nome: string): Citta | undefined => {
+  return CITTA_CASERTA.find(citta => citta.nome.toLowerCase() === nome.toLowerCase());
+};
+
+export const getCittaByCap = (cap: string): Citta | undefined => {
+  return CITTA_CASERTA.find(citta => citta.cap === cap);
+};
+
+export const getAllCittaNames = (): string[] => {
+  return CITTA_CASERTA.map(citta => citta.nome);
+};

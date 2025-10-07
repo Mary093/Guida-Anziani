@@ -1,0 +1,266 @@
+/**
+ * layout.css
+ * 
+ * Layout generale del modulo TrovaStruttura.
+ * Include container, grid principale, e strutture layout di base.
+ */
+
+/* ============================================
+   CONTAINER PRINCIPALE
+   ============================================ */
+
+.trova-container {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   LAYOUT GRID PRINCIPALE
+   ============================================ */
+
+.trova-main-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+  margin-top: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  align-items: start;
+}
+
+/* ============================================
+   SEZIONI (SIMMETRICHE)
+   ============================================ */
+
+.trova-map-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  position: sticky;
+  top: var(--spacing-md);
+  align-self: start;
+}
+
+.trova-results-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  min-height: 600px;
+  max-height: 600px;
+  overflow-y: auto;
+  /* CSS Logical Property per supporto RTL */
+  padding-inline-end: var(--spacing-sm);
+
+  /* Scrollbar personalizzata per simmetria */
+  scrollbar-width: thin;
+  scrollbar-color: var(--trova-primary) var(--surface);
+}
+
+.trova-results-section::-webkit-scrollbar {
+  width: 8px;
+}
+
+.trova-results-section::-webkit-scrollbar-track {
+  background: var(--surface);
+  border-radius: var(--radius-full);
+}
+
+.trova-results-section::-webkit-scrollbar-thumb {
+  background: var(--trova-primary);
+  border-radius: var(--radius-full);
+}
+
+.trova-results-section::-webkit-scrollbar-thumb:hover {
+  background: var(--trova-primary-dark);
+}
+
+/* ============================================
+   DIMENSIONI VISTA DINAMICHE
+   ============================================ */
+
+/* Dimensione Compatta - 400px */
+.trova-container.view-size-compatta .trova-results-section {
+  min-height: 400px;
+  max-height: 400px;
+}
+
+.trova-container.view-size-compatta .trova-map {
+  max-height: 400px;
+}
+
+/* Dimensione Normale - 600px (default) */
+.trova-container.view-size-normale .trova-results-section {
+  min-height: 600px;
+  max-height: 600px;
+}
+
+.trova-container.view-size-normale .trova-map {
+  max-height: 600px;
+}
+
+/* Dimensione Espansa - 800px */
+.trova-container.view-size-espansa .trova-results-section {
+  min-height: 800px;
+  max-height: 800px;
+}
+
+.trova-container.view-size-espansa .trova-map {
+  max-height: 800px;
+}
+
+/* ============================================
+   TIPOGRAFIA
+   ============================================ */
+
+.trova-container .trova-title {
+  color: var(--trova-text-primary);
+  font-weight: 700;
+  font-size: 2rem;
+}
+
+.trova-container .trova-subtitle {
+  color: var(--trova-text-primary);
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+.trova-container .trova-summary {
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  color: var(--trova-text-primary);
+}
+
+/* ============================================
+   STATI VUOTI
+   ============================================ */
+
+.trova-container .trova-empty {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  color: var(--trova-text-primary);
+}
+
+/* ============================================
+   SEZIONE STRUTTURE PORTALE (FULL WIDTH)
+   ============================================ */
+
+/**
+ * Sezione separata per strutture curate dal portale.
+ * Posizionata sotto la griglia principale (mappa + risultati OSM).
+ * Full-width card con stato idle/results.
+ */
+.trova-portale-section {
+  width: 100%;
+  margin-top: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-xl);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all var(--transition-normal);
+}
+
+.trova-portale-section:hover {
+  border-color: var(--trova-primary-light);
+  box-shadow: 0 4px 12px rgba(0, 115, 230, 0.1);
+}
+
+.trova-portale-section>header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 2px solid var(--border);
+}
+
+.trova-portale-section .trova-results-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--trova-text-primary);
+  margin: 0;
+}
+
+.trova-portale-section .trova-results-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.trova-portale-section .trova-summary {
+  font-weight: 600;
+  color: var(--trova-text-secondary);
+}
+
+.trova-portale-section .trova-sort-field {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.trova-portale-section .trova-sort-field label {
+  font-weight: 500;
+  color: var(--trova-text-secondary);
+}
+
+.trova-portale-section .trova-sort-field select {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--background);
+  color: var(--trova-text-primary);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.trova-portale-section .trova-sort-field select:hover {
+  border-color: var(--trova-primary);
+}
+
+.trova-portale-section .trova-sort-field select:focus {
+  outline: 2px solid var(--trova-primary);
+  outline-offset: 2px;
+}
+
+/* Stato idle (prima della ricerca) */
+.trova-portale-section.trova-portale-idle {
+  border-style: dashed;
+  border-color: var(--border);
+  background: linear-gradient(to bottom, var(--surface), var(--background));
+}
+
+.trova-portale-placeholder {
+  text-align: center;
+  padding: var(--spacing-xl) 0;
+}
+
+.trova-portale-placeholder-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-md);
+  opacity: 0.5;
+}
+
+.trova-portale-placeholder-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--trova-text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.trova-portale-placeholder-description {
+  font-size: 1rem;
+  color: var(--trova-text-secondary);
+  max-width: 500px;
+  margin: 0 auto;
+}

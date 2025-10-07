@@ -1,0 +1,195 @@
+:root {
+    --bg: #ffffff;
+    --fg: #111827;
+    --muted: #6b7280;
+    --accent: rgb(11,115,218);
+    --success-bg: #f0fdf4;
+    --success-border: #bbf7d0;
+    --danger-bg: #fff1f2;
+    --danger-border: #ffdddd;
+    --radius: 12px;
+    --card-shadow: 0 8px 24px rgba(16,24,40,0.06);
+  }
+  
+  .profile-app,
+  .section.profile-app,
+  .section > .container.profile {
+    color: var(--fg);
+  }
+  
+  /* Box / card */
+  .profile-app .box,
+  .section.profile-app .box,
+  .section > .container .box {
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(10,10,10,0.04);
+    background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));
+    padding: 1.05rem;
+  }
+  
+  /* Titolo pagina */
+  .profile-app h1.title,
+  .section.profile-app h1.title,
+  .section > .container h1.title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+    line-height: 1.15;
+    color: var(--fg);
+  }
+  
+  /* Notifiche */
+  .profile-app .notification.is-success {
+    background: var(--success-bg);
+    border: 1px solid var(--success-border);
+    color: #064e3b;
+  }
+  .profile-app .notification.is-danger {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    color: #7a1f1f;
+  }
+  .profile-app .notification.is-info {
+    background: rgba(11,115,218,0.06);
+    border: 1px solid rgba(11,115,218,0.12);
+    color: var(--accent);
+  }
+  
+  /* Colonna sinistra: avatar e bottoni */
+  .profile-app .box.has-text-centered {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* Contenitore immagine avatar */
+  .profile-app .avatar-wrap {
+    margin-bottom: 12px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #f5f7fb, #f0f3f9);
+    border: 1px solid rgba(10,10,10,0.04);
+    box-shadow: 0 6px 18px rgba(11,92,255,0.04);
+  }
+  
+  /* Immagine avatar */
+  .profile-app .avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  
+  /* Placeholder avatar (testo) */
+  .profile-app .avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  
+  /* Pulsanti sotto avatar */
+  .profile-app .buttons.is-centered {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 6px;
+  }
+  .profile-app .button.is-small {
+    border-radius: 8px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  
+  /* Note e help */
+  .profile-app .is-size-7 {
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  
+  /* Form layout: input, label, help */
+  .profile-app .label {
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: var(--fg);
+  }
+  .profile-app .control .input,
+  .profile-app .control .textarea {
+    border-radius: 8px;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid rgba(10,10,10,0.06);
+    transition: box-shadow .12s ease, border-color .12s ease;
+  }
+  .profile-app .control .input:focus,
+  .profile-app .control .textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(11,92,255,0.06);
+  }
+  
+  /* Errori di validazione */
+  .profile-app .help.is-danger {
+    margin-top: 6px;
+    font-size: 0.86rem;
+  }
+  
+  /* Pulsanti principali*/
+  .profile-app .buttons {
+    gap: 0.6rem;
+  }
+  
+  .profile-app .button.is-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    box-shadow: 0 8px 24px rgba(11,92,255,0.12);
+  }
+  .profile-app .button.is-light {
+    background: transparent;
+    border: 1px solid rgba(10,10,10,0.06);
+  }
+  
+  .profile-app .button.is-loading {
+    pointer-events: none;
+  }
+  
+  /* Spaziatura generale e responsive behavior */
+  .profile-app .columns { gap: 1rem; align-items: flex-start; }
+  .profile-app .box + .box { margin-top: 0.8rem; }
+
+  .profile-app .button:focus, .profile-app .input:focus, .profile-app .textarea:focus {
+    outline: 3px solid rgba(11,92,255,0.12);
+    outline-offset: 2px;
+  }
+  
+  /* Evita overflow word-breaking per campi lunghi */
+  .profile-app .box input,
+  .profile-app .box textarea {
+    word-break: break-word;
+  }
+  
+  /* Override per rimuovere stili inline o combinazioni indesiderate: utile se qualcosa "sovrascrive" */
+  .profile-app input[type="file"] { display: none !important; }
+  
+  
+  /* Minor polish: etichette required */
+  .profile-app .label.required::after {
+    content: " *";
+    color: #c53030;
+    font-weight: 700;
+    margin-left: 3px;
+    font-size: 0.95em;
+  }

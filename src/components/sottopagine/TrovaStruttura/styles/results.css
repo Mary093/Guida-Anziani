@@ -1,0 +1,446 @@
+/**
+ * results.css
+ * 
+ * Stili per lista risultati, cards strutture, tags e servizi.
+ */
+
+/* ============================================
+   LISTA RISULTATI
+   ============================================ */
+
+.trova-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.trova-results-section {
+  margin-top: var(--spacing-xl);
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.trova-results-section header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.trova-results-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.trova-results-section .trova-results-title {
+  margin: 0;
+  color: var(--trova-text-primary);
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+/* ============================================
+   CARDS STRUTTURE
+   ============================================ */
+
+.trova-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  display: grid;
+  gap: 0.75rem;
+
+  /* Hover interattivo */
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+  /* Previeni overflow */
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  word-wrap: break-word;
+}
+
+/* Hover effect - OTTIMIZZATO con will-change */
+.trova-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  border-color: var(--trova-link);
+  will-change: transform;
+}
+
+.trova-card:not(:hover) {
+  will-change: auto;
+}
+
+/* Disabilita hover transform su mobile per performance */
+@media (max-width: 768px) {
+  .trova-card:hover {
+    transform: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* Focus accessibile per navigazione keyboard */
+.trova-card:focus-within {
+  outline: 2px solid var(--trova-link);
+  outline-offset: 2px;
+}
+
+/* Indicatore "Vedi su mappa" appare su hover */
+.trova-card::after {
+  content: "📍 Vedi su mappa";
+  position: absolute;
+  bottom: var(--spacing-md);
+  right: var(--spacing-md);
+  font-size: 0.75rem;
+  color: var(--trova-link);
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: all var(--transition-normal);
+  pointer-events: none;
+  background: var(--surface);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.trova-card:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.trova-card h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--trova-text-primary);
+  font-weight: 700;
+}
+
+.trova-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--trova-text-primary);
+  font-weight: 600;
+}
+
+.trova-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.trova-card-body p {
+  margin: 0.15rem 0;
+}
+
+.trova-card-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+/* ============================================
+   TAGS E BADGES
+   ============================================ */
+
+.trova-tag {
+  display: inline-flex;
+  /* flex per supportare icone */
+  align-items: center;
+  gap: 0.35rem;
+  /* spazio tra icona e testo */
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--badge-primary);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: transform var(--transition-fast);
+}
+
+.trova-tag:hover {
+  transform: scale(1.05);
+}
+
+.trova-tag-icon {
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-block;
+}
+
+/* ============================================
+   BADGE VARIANTI PER CATEGORIA
+   ============================================ */
+
+.trova-tag-ospedale {
+  background: rgba(220, 38, 38, 0.12);
+  color: var(--categoria-ospedale);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+.trova-tag-farmacia {
+  background: rgba(5, 150, 105, 0.12);
+  color: var(--categoria-farmacia);
+  border: 1px solid rgba(5, 150, 105, 0.2);
+}
+
+.trova-tag-asl {
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--categoria-asl);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+.trova-tag-ambulatorio {
+  background: rgba(124, 58, 237, 0.12);
+  color: var(--categoria-ambulatorio);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+}
+
+.trova-tag-cup {
+  background: rgba(234, 88, 12, 0.12);
+  color: var(--categoria-cup);
+  border: 1px solid rgba(234, 88, 12, 0.2);
+}
+
+.trova-tag-generic {
+  background: rgba(107, 114, 128, 0.12);
+  color: var(--categoria-generic);
+  border: 1px solid rgba(107, 114, 128, 0.2);
+}
+
+.trova-servizi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.trova-chip {
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--button-bg);
+  color: var(--button-fg);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+/* ============================================
+   STATI MESSAGGI
+   ============================================ */
+
+.trova-status-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  font-size: 0.9rem;
+  color: var(--trova-text-primary);
+}
+
+.trova-success {
+  color: var(--trova-success);
+  font-weight: 600;
+}
+
+.trova-error {
+  color: var(--trova-error);
+}
+
+/* ============================================
+   EMPTY STATES (Stati vuoti illustrati)
+   ============================================ */
+
+.trova-empty-state {
+  text-align: center;
+  padding: 3rem var(--spacing-xl);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 2px dashed var(--border);
+  margin: var(--spacing-lg) 0;
+}
+
+.trova-empty-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-md);
+  opacity: 0.3;
+  line-height: 1;
+  user-select: none;
+}
+
+.trova-empty-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--trova-text-primary);
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.trova-empty-description {
+  font-size: 0.95rem;
+  color: var(--trova-text-muted);
+  max-width: 400px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.trova-empty-suggestions {
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--border);
+}
+
+.trova-empty-suggestions-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--trova-text-secondary);
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.trova-empty-suggestions ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  display: inline-block;
+}
+
+.trova-empty-suggestions li {
+  padding: 0.35rem 0;
+  color: var(--trova-text-secondary);
+  font-size: 0.9rem;
+}
+
+.trova-empty-suggestions li::before {
+  content: "💡 ";
+  margin-right: 0.5rem;
+}
+
+/* ============================================
+   SKELETON LOADING (Placeholder animati)
+   ============================================ */
+
+.trova-skeleton-container {
+  display: grid;
+  gap: var(--spacing-md);
+  margin: var(--spacing-lg) 0;
+}
+
+.trova-skeleton-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Animazione pulse per skeleton */
+@keyframes skeleton-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.trova-skeleton-card {
+  animation: skeleton-pulse 1.5s ease-in-out 3;
+  will-change: opacity;
+}
+
+/* Disabilita animazioni su prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .trova-skeleton-card {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* Linee skeleton */
+.skeleton-line {
+  height: 1rem;
+  background: linear-gradient(90deg,
+      #f0f0f0 0%,
+      #e0e0e0 20%,
+      #f0f0f0 40%,
+      #f0f0f0 100%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s linear 3;
+  border-radius: var(--radius-sm);
+  will-change: background-position;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-line {
+    animation: none;
+    background: #e0e0e0;
+  }
+}
+
+/* Animazione shimmer (onda luminosa) */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Varianti dimensioni */
+.skeleton-line.short {
+  width: 60%;
+}
+
+.skeleton-line.medium {
+  width: 80%;
+}
+
+.skeleton-line.title {
+  height: 1.5rem;
+  width: 70%;
+}
+
+.skeleton-line.badge {
+  height: 1.8rem;
+  width: 100px;
+  border-radius: var(--radius-full);
+}
+
+/* Header skeleton */
+.skeleton-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Chips skeleton */
+.skeleton-chips {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  margin-top: var(--spacing-sm);
+}
+
+.skeleton-chip {
+  height: 1.8rem;
+  width: 80px;
+  background: linear-gradient(90deg, #f0f0f0, #e0e0e0, #f0f0f0);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s linear infinite;
+  border-radius: var(--radius-full);
+}

@@ -1,0 +1,48 @@
+/* Footer.css (Bulma version) */
+.site-footer {
+  background-color: rgb(227,242,253);
+  padding: 2.5rem 1.5rem 0 1.5rem;
+  color: black;
+}
+
+.site-footer .title.is-5 {
+  color: black;
+  font-weight: 700;
+  text-align: left;
+}
+
+.site-footer p,
+.site-footer li,
+.site-footer a {
+  color: black;
+  text-decoration: none;
+}
+
+.site-footer .column:nth-child(1) p {
+  margin-bottom: 0.2rem; 
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+.site-footer .icons .icon {
+  color: black;
+  margin-right: 0.75rem;
+}
+
+/* hr style */
+.site-footer hr {
+  border: none;
+  height: 1px;
+  background-color: rgba(19,24,36,0.06);
+  margin: 1rem 0;
+}
+
+/* copy */
+.site-footer .content.has-text-centered {
+  color: black;
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+

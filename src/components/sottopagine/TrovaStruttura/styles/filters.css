@@ -1,0 +1,109 @@
+/**
+ * filters.css
+ * 
+ * Stili per il pannello filtri di ricerca.
+ * Include form fields, inputs, selects, e bottoni azione.
+ */
+
+/* ============================================
+   PANNELLO FILTRI
+   ============================================ */
+
+.trova-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-lg);
+  align-items: end;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   CAMPI FORM
+   ============================================ */
+
+.trova-filters .trova-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  color: var(--trova-text-primary);
+  min-width: 0;
+}
+
+.trova-filters .trova-field label {
+  font-weight: 600;
+  color: var(--trova-text-primary);
+}
+
+.trova-field input,
+.trova-field select {
+  padding: 0.6rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--button-bg);
+  color: var(--button-fg);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Focus accessibile per WCAG 2.1 compliance */
+.trova-field input:focus,
+.trova-field select:focus {
+  outline: 2px solid var(--trova-link);
+  outline-offset: 2px;
+  border-color: var(--trova-link);
+}
+
+.trova-field input:focus-visible,
+.trova-field select:focus-visible {
+  outline: 2px solid var(--trova-link);
+  outline-offset: 2px;
+}
+
+.trova-filters .trova-field small {
+  font-size: 0.8rem;
+  color: var(--trova-text-secondary);
+  opacity: 0.8;
+}
+
+/* ============================================
+   AZIONI FILTRI
+   ============================================ */
+
+.trova-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  grid-column: 1 / -1;
+  margin-top: var(--spacing-sm);
+}
+
+/* ============================================
+   SELECT ORDINAMENTO
+   ============================================ */
+
+.trova-sort-field {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.trova-sort-field label {
+  font-weight: 600;
+  color: var(--trova-text-primary);
+  font-size: 0.9rem;
+}
+
+.trova-sort-field select {
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #ffffff;
+  color: var(--trova-text-primary);
+  font-size: 0.9rem;
+}

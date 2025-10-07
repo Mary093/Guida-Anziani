@@ -1,0 +1,219 @@
+/**
+ * responsive.css
+ * 
+ * Media queries per layout responsive.
+ * Include breakpoints per tablet e mobile.
+ */
+
+/* ============================================
+   MOBILE FIRST - MIN-WIDTH 640px (Mobile Landscape)
+   ============================================ */
+
+@media (min-width: 640px) {
+  .trova-filters {
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+  }
+}
+
+/* ============================================
+   TABLET - MIN-WIDTH 768px (Standard Tablet)
+   ============================================ */
+
+@media (min-width: 768px) {
+  .trova-filters {
+    grid-template-columns: repeat(4, minmax(200px, 1fr));
+    align-items: end;
+  }
+
+  .trova-actions {
+    justify-self: flex-start;
+  }
+}
+
+/* ============================================
+   TABLET & MOBILE - MAX-WIDTH 1024px
+   ============================================ */
+
+@media (max-width: 1024px) {
+
+  /* Layout singola colonna */
+  .trova-main-layout {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  /* Disabilita sticky su tablet/mobile */
+  .trova-map-section {
+    position: static;
+  }
+
+  /* Rimuovi scroll fisso su lista risultati */
+  .trova-results-section {
+    min-height: auto;
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  /* Riduci altezza mappa su tablet */
+  .trova-map {
+    max-height: 450px !important;
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Reset dimensioni vista su tablet */
+  .trova-container.view-size-compatta .trova-results-section,
+  .trova-container.view-size-normale .trova-results-section,
+  .trova-container.view-size-espansa .trova-results-section {
+    min-height: auto;
+    max-height: none;
+  }
+
+  .trova-container.view-size-compatta .trova-map,
+  .trova-container.view-size-normale .trova-map,
+  .trova-container.view-size-espansa .trova-map {
+    max-height: 450px !important;
+  }
+}
+
+/* ============================================
+   MOBILE - MAX-WIDTH 768px (Sticky Filters)
+   ============================================ */
+
+@media (max-width: 768px) {
+
+  /* Pannello filtri sticky in cima */
+  .trova-filters {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background: var(--surface);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  /* Animazione smooth quando sticky si attiva */
+  .trova-filters.is-sticky {
+    animation: slideDownSmooth 0.2s ease;
+  }
+
+  @keyframes slideDownSmooth {
+    from {
+      transform: translateY(-10px);
+      opacity: 0.8;
+    }
+
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* Riduci padding su mobile per più spazio */
+  .trova-container {
+    padding: var(--spacing-sm);
+  }
+
+  /* Card più compatte su mobile */
+  .trova-card {
+    padding: var(--spacing-sm);
+  }
+
+  /* Nascondi indicatore hover su mobile */
+  .trova-card::after {
+    display: none;
+  }
+
+  /* Mappa ancora più compatta su mobile */
+  .trova-map {
+    max-height: 350px !important;
+    aspect-ratio: 4 / 3;
+  }
+
+  /* View size control stack verticale */
+  .view-size-control {
+    flex-wrap: wrap;
+  }
+
+  .view-size-buttons {
+    width: 100%;
+  }
+
+  /* Titoli più piccoli */
+  .trova-title {
+    font-size: 1.5rem !important;
+  }
+
+  .trova-subtitle {
+    font-size: 0.95rem !important;
+  }
+}
+
+/* ============================================
+   MOBILE SMALL - MAX-WIDTH 480px
+   ============================================ */
+
+@media (max-width: 480px) {
+
+  /* Container super compatto */
+  .trova-container {
+    padding: var(--spacing-xs);
+  }
+
+  /* Titoli ancora più piccoli */
+  .trova-title {
+    font-size: 1.3rem !important;
+  }
+
+  .trova-subtitle {
+    font-size: 0.85rem !important;
+    margin-bottom: var(--spacing-md) !important;
+  }
+
+  /* Filtri singola colonna */
+  .trova-filters {
+    grid-template-columns: 1fr !important;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+  }
+
+  /* Mappa compatta */
+  .trova-map {
+    max-height: 300px !important;
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Card risultati compatte */
+  .trova-card {
+    padding: var(--spacing-xs) !important;
+  }
+
+  .trova-card h3 {
+    font-size: 1rem;
+  }
+
+  /* View size control più piccolo */
+  .view-size-control {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-sm);
+  }
+
+  .view-size-button {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.8rem;
+  }
+
+  .view-size-icon {
+    font-size: 1rem;
+  }
+
+  /* Legenda mappa compatta */
+  .trova-legend {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-xs);
+  }
+
+  .legend-item {
+    font-size: 0.75rem;
+  }
+}

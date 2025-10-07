@@ -1,0 +1,221 @@
+/* Container principale della Home per centrare il contenuto */
+.home-content-wrapper { 
+  padding-top: 0 !important; 
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+}
+
+/* Contenitore per allineare gli elementi interni */
+.container {
+  padding: 0 15px !important;
+}
+
+/* Stili per la sezione Intestazione e Missione */
+.home-header-info {
+  text-align: center !important;
+  margin-top: 0 !important; 
+  padding: 60px 20px 40px !important;
+  margin-bottom: 10px !important;
+  border-radius: 8px !important;
+  background-image: 
+    linear-gradient(
+        to bottom, 
+        rgba(255, 255, 255, 0.7) 0%,   /* Inizia trasparente (per l'overlay superiore) */
+        rgba(255, 255, 255, 0.7) 75%,  /* Mantiene l'overlay fino al 75% */
+        rgba(255, 255, 255, 1) 100%    /* Svanisce in bianco opaco (colore di sfondo) al 100% */
+    ),
+  url('../../assets/immagini/header.jpg') !important; 
+  background-position: center 30% !important; 
+  background-repeat: no-repeat !important;
+}
+
+.main-title {
+  font-weight: bold !important; 
+  font-size: 2.5rem !important;
+  color: #004d99 !important; 
+  margin-bottom: 15px !important;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.5) !important; 
+}
+
+.intro-mission {
+  font-weight: bold !important; 
+  font-size: 1.15rem !important;
+  color: #333 !important; 
+  max-width: 800px !important;
+  margin: 0 auto !important;
+  line-height: 1.6 !important;
+}
+
+/* Stili per la Barra di Ricerca */
+.search-bar-section {
+  margin-bottom: 40px !important;
+  padding: 10px 0 !important;
+}
+
+.search-form {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 10px !important;
+}
+
+.search-input {
+  width: 100% !important;
+  max-width: 550px !important;
+  padding: 14px 20px !important;
+  border: 2px solid #ccc !important;
+  border-radius: 50px !important; 
+  font-size: 1rem !important;
+  outline: none !important;
+  transition: border-color 0.3s !important;
+}
+
+.search-input:focus {
+  border-color: #007bff !important;
+}
+
+.search-button {
+  padding: 14px 25px !important;
+  background-color: #007bff !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 50px !important;
+  font-size: 1rem !important;
+  cursor: pointer !important;
+  transition: background-color 0.3s !important;
+}
+
+.search-button:hover {
+  background-color: #0056b3 !important;
+}
+
+/* Titolo delle Card */
+.sub-title-cards {
+  margin-bottom: 25px !important; 
+  color: #333 !important;
+  font-size: 1.5rem !important;
+  font-weight: bold !important; 
+}
+
+/* Titoli delle pagine (es. "Servizi Sanitari") */
+.title.is-4 {
+  color: #1f2937 !important; 
+  font-weight: bold !important; 
+}
+
+.title.is-4.has-text-centered {
+  color: #1f2937 !important;
+  font-weight: bold !important; 
+}
+
+/* Sezione "Perché siamo qui" */
+.why-us-section {
+  background-color: #eaf6ff !important;
+  padding: 40px 30px !important;
+  border-radius: 8px !important;
+  margin: 50px 0 !important;
+  text-align: center !important;
+}
+
+.why-us-title {
+  font-size: 2rem !important;
+  color: #007bff !important;
+  margin-bottom: 15px !important;
+}
+
+.why-us-text {
+  font-size: 1.1rem !important;
+  color: #333 !important;
+  max-width: 900px !important;
+  margin: 0 auto !important;
+  line-height: 1.7 !important;
+}
+
+/* Stili esistenti per cards-row */
+.cards-row {
+display: flex !important;
+gap: 1.5rem !important;
+overflow-x: auto !important; /* scroll orizzontale se necessario */
+padding-bottom: 1rem !important;
+margin-top: 30px !important; 
+scroll-behavior: smooth !important;
+justify-content: center !important; 
+flex-wrap: nowrap !important; /* impedisce che vadano a capo */
+}
+
+/* Stili scrollbar esistenti */
+.cards-row::-webkit-scrollbar {
+  height: 8px;
+  }
+  
+  .cards-row::-webkit-scrollbar-thumb {
+  background: rgba(11, 115, 218, 0.6);
+  border-radius: 4px;
+  }
+  
+  .cards-row::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  }
+  
+  /* A+ mode: scala dimensioni card per adattarsi al testo più grande */
+  .font-large .cards-row .card {
+  width: 240px;
+  min-height: 220px;
+  }
+
+.autocomplete-container {
+  /* Fondamentale per posizionare la lista suggestions-list in modo assoluto sotto l'input */
+  position: relative !important; 
+  width: 100% !important;
+  max-width: 550px !important; 
+}
+
+/* Assicurati che l'input all'interno del nuovo contenitore sia largo al 100% */
+.autocomplete-container .search-input {
+  width: 100% !important; 
+}
+
+.suggestions-list {
+  position: absolute !important;
+  top: 100% !important; /* Posiziona sotto l'input */
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 10 !important; /* Assicura che sia sopra altri elementi */
+  list-style: none !important;
+  padding: 0 !important;
+  margin-top: 5px !important; 
+  border: 1px solid #ddd !important;
+  border-radius: 8px !important;
+  background-color: white !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1) !important;
+  max-height: 250px !important;
+  overflow-y: auto !important;
+}
+
+.suggestion-item {
+  padding: 12px 15px !important;
+  cursor: pointer !important;
+  text-align: left !important;
+  font-size: 1rem !important;
+  color: #333 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  border-bottom: 1px solid #eee !important;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none !important;
+}
+
+.suggestion-item:hover {
+  background-color: #f0f8ff !important; 
+  color: #007bff !important;
+}
+
+.suggestion-route {
+  font-size: 0.8em !important;
+  color: #999 !important;
+  background-color: #f7f7f7 !important;
+  padding: 4px 8px !important;
+  border-radius: 4px !important;
+}

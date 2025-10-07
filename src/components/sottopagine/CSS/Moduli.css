@@ -1,0 +1,187 @@
+:root {
+  --bg: #ffffff;
+  --fg: #111827;
+  --muted: #6b7280;
+  --accent: rgb(11, 115, 218);
+  --radius: 12px;
+  --shadow: 0 6px 18px rgba(18, 25, 40, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #071127;
+    --fg: #e6eef8;
+    --muted: #9aa6b2;
+    --accent: #66a3ff;
+    --shadow: none;
+  }
+}
+
+.moduli-app .container {
+  color: var(--fg);
+}
+
+.moduli-app .title {
+  margin-bottom: .25rem;
+  line-height: 1.12;
+  color: var(--fg);
+}
+
+.moduli-app .subtitle {
+  color: var(--fg);
+  margin-bottom: .75rem;
+  font-weight: 600;
+}
+
+.moduli-app .box {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(10, 10, 10, 0.04);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.35));
+}
+
+.moduli-app .input,
+.moduli-app .textarea,
+.moduli-app .select select {
+  border-radius: 8px;
+  border: 1px solid rgba(10, 10, 10, 0.06);
+  transition: box-shadow .12s ease, border-color .12s ease;
+}
+
+.moduli-app .input:focus,
+.moduli-app .textarea:focus,
+.moduli-app .select select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(11, 92, 255, 0.08);
+}
+
+.moduli-app .buttons .button {
+  border-radius: 8px;
+  background-color: #fff !important;
+  color: #111827 !important;
+  border: 1px solid rgba(10, 10, 10, 0.06);
+  transition: all 0.2s ease;
+}
+
+.moduli-app .button {
+  background-color: #fff !important;
+  color: #111827 !important;
+  border: 1px solid rgba(10, 10, 10, 0.06);
+  transition: all 0.2s ease;
+}
+
+.moduli-app .button:hover {
+  background-color: #f8f9fa !important;
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(11, 115, 218, 0.15);
+}
+
+.moduli-app .button.is-primary {
+  background-color: var(--accent) !important;
+  border: none;
+  color: white !important;
+  box-shadow: 0 6px 18px rgba(11, 92, 255, 0.12);
+}
+
+.moduli-app .button.is-primary:hover {
+  background-color: #0a5fb6 !important;
+  transform: translateY(-1px);
+}
+
+.moduli-app .button.is-link {
+  border-radius: 8px;
+  background-color: #fff !important;
+  color: var(--accent) !important;
+}
+
+.moduli-app .button.is-light {
+  background: #fff !important;
+  border: 1px solid rgba(10, 10, 10, 0.06);
+  color: #111827 !important;
+}
+
+.moduli-app .button.is-light:hover {
+  background-color: #f8f9fa !important;
+  border-color: var(--accent);
+}
+
+/* Pulsante Pulisci e altri pulsanti nella barra di ricerca */
+.moduli-app .field.has-addons .button {
+  background-color: #fff !important;
+  color: #111827 !important;
+  border: 1px solid rgba(10, 10, 10, 0.06);
+}
+
+.moduli-app .field.has-addons .button:hover {
+  background-color: #f8f9fa !important;
+  border-color: var(--accent);
+}
+
+/* Input nella barra di ricerca */
+.moduli-app .field.has-addons .input {
+  background-color: #fff !important;
+  color: #111827 !important;
+  border: 1px solid rgba(10, 10, 10, 0.06);
+}
+
+.moduli-app .field.has-addons .input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(11, 115, 218, 0.1);
+}
+
+.moduli-app .level {
+  align-items: center;
+}
+
+.moduli-app .box.has-background-light {
+  background: rgba(10, 10, 10, 0.04);
+}
+
+/* Card dei moduli (Autocertificazione, Stati di famiglia, ecc.) */
+.moduli-app .box {
+  background: #fff !important;
+  color: #111827 !important;
+  border: 1px solid rgba(10, 10, 10, 0.06);
+}
+
+.moduli-app .notification {
+  background-color: #fff !important;
+  color: #111827 !important;
+  border: 1px solid rgba(10, 10, 10, 0.06);
+}
+
+.moduli-app .notification.is-info {
+  background-color: #f0f7ff !important;
+  color: #1e40af !important;
+  border-color: #3b82f6;
+}
+
+.moduli-app .notification.is-danger {
+  background-color: #fef2f2 !important;
+  color: #dc2626 !important;
+  border-color: #ef4444;
+}
+
+/* Selettori dropdown */
+.moduli-app .select select {
+  background-color: #fff !important;
+  color: #111827 !important;
+  border: 1px solid rgba(10, 10, 10, 0.06);
+}
+
+.moduli-app .select select:hover {
+  border-color: var(--accent);
+}
+
+.moduli-app .select select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(11, 115, 218, 0.1);
+}
+
+@media (max-width: 768px) {
+  .moduli-app .box {
+    padding: .9rem;
+  }
+}

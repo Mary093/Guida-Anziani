@@ -1,0 +1,140 @@
+:root {
+  --bg: #ffffff;
+  --fg: #111827;
+  --muted: #6b7280;
+  --accent: rgb(11, 115, 218);
+  --warn-bg: #fff7e6;
+  --warn-border: #ffd58a;
+  --warn-text: #6a4b00;
+  --radius: 12px;
+  --shadow: 0 6px 18px rgba(18, 25, 40, 0.06);
+}
+
+.dict-app h1.title,
+.dict-app .subtitle,
+.dict-app p.subtitle,
+.dict-app .title.is-5,
+.dict-app .title {
+  position: static !important;
+  z-index: auto !important;
+}
+
+.dict-app .title,
+.dict-app h1.title,
+.dict-app .title.is-5 {
+  display: block !important;
+  margin-top: 0 !important;
+  margin-bottom: 0.6rem !important;
+  line-height: 1.25 !important;
+  color: var(--fg) !important;
+  font-weight: 700 !important;
+}
+
+/* Subtitle */
+.dict-app .subtitle,
+.dict-app p.subtitle {
+  display: block !important;
+  margin: 0 0 1rem 0 !important;
+  line-height: 1.4 !important;
+  font-size: .96rem;
+  color: var(--fg) !important;
+  font-weight: 600 !important;
+}
+
+.dict-app .title.is-5 {
+  font-size: 1.125rem !important;
+  margin-bottom: 0.55rem !important;
+}
+
+/* Contenitore .box */
+.dict-app .box {
+  overflow: visible;
+  background-color: #fff !important;
+  color: #111827 !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+
+/* Contenitore principale */
+.dict-app {
+  background-color: #f9f9f9 !important;
+  color: #111827 !important;
+}
+
+.dict-app .section {
+  background-color: #f9f9f9 !important;
+}
+
+.dict-app .container {
+  background-color: transparent !important;
+}
+
+.dict-app .title,
+.dict-app h1,
+.dict-app h4,
+.dict-app .subtitle,
+.dict-app p,
+.dict-app div,
+.dict-app span {
+  color: #111827 !important;
+}
+
+/* Titoli degli esempi di truffa */
+.dict-app strong {
+  color: #1f2937 !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+}
+
+.dict-app .has-text-grey {
+  color: #6b7280 !important;
+}
+
+/* Textarea per il testo del messaggio */
+.dict-app .textarea {
+  background-color: #fff !important;
+  color: #111827 !important;
+  border: 1px solid #d1d5db !important;
+}
+
+.dict-app .textarea:focus {
+  background-color: #fff !important;
+  color: #111827 !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 0.125em rgba(11, 115, 218, 0.25) !important;
+}
+
+.dict-app .textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+/* Accessibility focus */
+.dict-app .button:focus,
+.dict-app .input:focus,
+.dict-app .textarea:focus {
+  outline: 3px solid rgba(11, 92, 255, 0.12);
+  outline-offset: 2px;
+}
+
+/* Bottoni  */
+.dict-app .button.is-primary {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(11, 92, 255, 0.12);
+}
+
+.dict-app .button.is-primary:hover {
+  background-color: #0a5fb6 !important;
+  border-color: #0a5fb6 !important;
+}
+
+.dict-app .button.is-light {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.dict-app .button.is-light:hover {
+  background: rgba(11, 115, 218, 0.08);
+}

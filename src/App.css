@@ -1,0 +1,22 @@
+body, html, #root {
+  background-color: white;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+}
+
+body, .site-root {
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background-color: var(--main-bg);
+  color: var(--text-dark);
+  min-height: 100vh;
+}
+
+.site-root > main {
+  flex: 1 1 auto;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  /* spazio in alto per la navbar fissa */
+  padding-top: var(--navbar-height, 130px); 
+}

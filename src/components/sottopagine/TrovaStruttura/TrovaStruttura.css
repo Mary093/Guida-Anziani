@@ -1,0 +1,77 @@
+/**
+ * TrovaStruttura.css
+ * 
+ * File principale CSS del modulo TrovaStruttura.
+ * Importa tutti i moduli CSS tematici per un'organizzazione ottimale.
+ * 
+ * Struttura moduli:
+ * - variables.css: Variabili CSS e colori
+ * - layout.css: Layout generale e grid
+ * - filters.css: Pannello filtri e form
+ * - results.css: Lista risultati e cards
+ * - map.css: Mappa Leaflet, markers, popup
+ * - osm.css: Lista OpenStreetMap
+ * - easter-egg.css: Modal Easter Egg
+ * - responsive.css: Media queries
+ * 
+ * @module TrovaStruttura
+ * @version 2.0.0 (Modularizzato)
+ */
+
+/* ============================================
+   IMPORTS MODULI CSS
+   ============================================ */
+
+@import './styles/variables.css';
+@import './styles/layout.css';
+@import './styles/filters.css';
+@import './styles/results.css';
+@import './styles/map.css';
+@import './styles/osm.css';
+@import './styles/easter-egg.css';
+@import './styles/view-size-control.css';
+@import './styles/responsive.css';
+
+/* ============================================
+   PREVENZIONE OVERFLOW GLOBALE
+   ============================================ */
+
+.trova-container * {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* ============================================
+   OTTIMIZZAZIONI PERFORMANCE
+   ============================================ */
+
+/* Hardware acceleration per elementi animati */
+.trova-card,
+.trova-map,
+.view-size-button,
+.stat-item {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Disabilita animazioni pesanti su dispositivi lenti */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Ottimizzazione rendering font */
+.trova-container {
+  text-rendering: optimizeSpeed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hint browser per contenuto scrollabile */
+.trova-results-section,
+.trova-map-section {
+  contain: layout style paint;
+}

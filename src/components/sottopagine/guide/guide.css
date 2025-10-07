@@ -1,0 +1,667 @@
+/* Animazioni Scale + Fade + Staggered per le guide */
+@keyframes scaleFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes gentleBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) translateY(30px);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.05) translateY(-5px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes numberGlow {
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(64, 141, 229, 0.4);
+  }
+}
+
+@keyframes slideReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-30px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  50% {
+    box-shadow: 0 6px 20px rgba(64, 141, 229, 0.5);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes progressFill {
+  from {
+    width: 0%;
+  }
+
+  to {
+    width: var(--progress-width);
+  }
+}
+
+/* Classi per le animazioni */
+.animate-scale-fade {
+  animation: scaleFadeIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+}
+
+.animate-gentle-bounce {
+  animation: gentleBounce 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+  opacity: 0;
+}
+
+.animate-number-glow {
+  animation: numberGlow 1s ease-in-out;
+}
+
+.animate-slide-reveal {
+  animation: slideReveal 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  opacity: 0;
+}
+
+/* Staggered animations per le fasi - più fluide */
+.guide-story-section:nth-child(1) {
+  animation-delay: 0.15s;
+}
+
+.guide-story-section:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.guide-story-section:nth-child(3) {
+  animation-delay: 0.35s;
+}
+
+.guide-story-section:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+.guide-story-section:nth-child(5) {
+  animation-delay: 0.55s;
+}
+
+.guide-story-section:nth-child(6) {
+  animation-delay: 0.65s;
+}
+
+.guide-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+  overflow: visible !important;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-title {
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+  animation: scaleFadeIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s forwards;
+  opacity: 0;
+}
+
+.guide-intro {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  margin: 0.75rem 0 1.75rem;
+  line-height: 1.7;
+  font-size: 1.05rem;
+  animation: slideReveal 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s forwards;
+  opacity: 0;
+}
+
+.guide-story {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.guide-story-section {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  animation: gentleBounce 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.guide-story-section:hover {
+  transform: translateX(8px);
+}
+
+.guide-story-section.completed .guide-story-number {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.guide-story-section.in-progress .guide-story-number {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.guide-story-number {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.guide-story-number:hover {
+  animation: numberGlow 1s ease-in-out;
+  transform: scale(1.1);
+}
+
+.guide-story-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.15rem 1.35rem;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.guide-story-section:hover .guide-story-panel {
+  box-shadow: 0 8px 30px rgba(64, 141, 229, 0.15);
+  border-color: rgba(64, 141, 229, 0.4);
+  transform: translateY(-2px);
+}
+
+.guide-story-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #1e293b;
+}
+
+.guide-story-intro {
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+  font-size: 1.02rem;
+}
+
+.guide-story-list {
+  margin: 0 0 0.85rem 1.3rem;
+  padding: 0;
+  line-height: 1.6;
+  font-size: 1.02rem;
+}
+
+.guide-story-list li {
+  margin-bottom: 0.4rem;
+  transition: all 0.3s ease;
+  padding-left: 8px;
+}
+
+.guide-story-list li:hover {
+  transform: translateX(5px);
+  color: var(--primary);
+}
+
+.guide-story-note {
+  background: rgba(64, 141, 229, 0.08);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  border-left: 4px solid var(--primary);
+  transition: all 0.3s ease;
+  color: #1e293b !important;
+}
+
+.guide-story-note strong {
+  color: #0f172a !important;
+}
+
+.guide-story-note:hover {
+  background: rgba(64, 141, 229, 0.15);
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(64, 141, 229, 0.2);
+}
+
+.guide-story-section.collapsed .guide-story-panel {
+  max-height: 100px;
+  padding: 0 1.35rem;
+  opacity: 1;
+  overflow: visible;
+  transition: all 0.4s ease;
+}
+
+.guide-story-section.expanded .guide-story-panel {
+  max-height: 2000px;
+  padding: 1.15rem 1.35rem;
+  opacity: 1;
+  transition: all 0.5s ease;
+}
+
+.guide-expand-icon {
+  margin-left: auto;
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.guide-story-section.collapsed .guide-expand-icon {
+  transform: rotate(180deg);
+}
+
+.guide-story-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.guide-support {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  animation: scaleFadeIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s forwards;
+  opacity: 0;
+}
+
+.guide-support-heading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.guide-support-text {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.guide-support-cards {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.guide-support-card {
+  background: rgba(64, 141, 229, 0.07);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  line-height: 1.55;
+  border: 1px solid rgba(64, 141, 229, 0.12);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.guide-support-card:hover {
+  background: rgba(64, 141, 229, 0.15);
+  border-color: rgba(64, 141, 229, 0.4);
+  box-shadow: 0 4px 12px rgba(64, 141, 229, 0.2);
+}
+
+.guide-support-link {
+  display: flex;
+  margin-top: auto;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0.5rem 0.75rem;
+  background: linear-gradient(135deg, #408de5 0%, #5ba3ff 100%);
+  color: #ffffff !important;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(64, 141, 229, 0.3);
+  text-align: center;
+  width: auto;
+  max-width: 85%;
+  height: 38px;
+  line-height: 1.2;
+  align-items: center;
+  justify-content: center;
+}
+
+.guide-support-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(64, 141, 229, 0.4);
+  background: linear-gradient(135deg, #5ba3ff 0%, #408de5 100%);
+}
+
+.guide-support-title {
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.guide-progress {
+  position: relative;
+  z-index: 999;
+  background: #ffffff !important;
+  padding: 1rem 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  margin: 0;
+  margin-bottom: 1.5rem;
+  animation: slideReveal 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s forwards;
+  opacity: 0;
+  border: 1px solid rgba(64, 141, 229, 0.2);
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.guide-progress-fixed {
+  position: fixed !important;
+  top: 105px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 100% !important;
+  max-width: 960px !important;
+  z-index: 999 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+.guide-progress:hover {
+  box-shadow: 0 6px 24px rgba(64, 141, 229, 0.2);
+  border-color: rgba(64, 141, 229, 0.4);
+}
+
+/* Assicura che il contenitore non blocchi lo sticky */
+.guide-container {
+  overflow: visible !important;
+}
+
+.guide-progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #333333 !important;
+}
+
+.guide-progress-percentage {
+  color: #408de5 !important;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.guide-progressbar-track {
+  background: #f5f5f5 !important;
+  border: 1px solid #e0e0e0 !important;
+  height: 16px;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.guide-progressbar-bar {
+  height: 16px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #408de5 0%, #5ba3ff 50%, #408de5 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite, progressFill 1s ease-out forwards;
+  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 2px 8px rgba(64, 141, 229, 0.4);
+  position: relative;
+}
+
+.guide-progressbar-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+  border-radius: 10px 10px 0 0;
+}
+
+.guide-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.guide-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-color);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+
+.guide-step-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.guide-actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  animation: slideReveal 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1s forwards;
+  opacity: 0;
+}
+
+.guide-btn {
+  background: var(--button-bg) !important;
+  color: var(--button-fg) !important;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.guide-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.guide-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.guide-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 35px rgba(64, 141, 229, 0.4);
+}
+
+.guide-btn:active {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 6px 20px rgba(64, 141, 229, 0.3);
+}
+
+/* Supporto per riduzione del movimento (accessibilità) */
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-scale-fade,
+  .animate-gentle-bounce,
+  .animate-number-glow,
+  .animate-slide-reveal,
+  .guide-title,
+  .guide-intro,
+  .guide-story-section,
+  .guide-support,
+  .guide-actions {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .guide-btn:hover {
+    transform: none !important;
+  }
+
+  .guide-story-number:hover {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+.guide-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-left: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.guide-badge.completed {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.guide-badge.in-progress {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.guide-badge.pending {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(107, 114, 128, 0.3);
+}
+
+.guide-completion-icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 24px;
+  font-size: 0.9rem;
+  margin-right: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.guide-story-section.completed .guide-completion-icon {
+  background: #10b981;
+  color: white;
+}
+
+.guide-story-section:not(.completed) .guide-completion-icon {
+  background: transparent;
+  border: 2px solid #d1d5db;
+  color: transparent;
+}
+
+.guide-story-section:hover .guide-completion-icon {
+  transform: scale(1.2) rotate(360deg);
+}
+
+@media (max-width: 480px) {
+  .guide-title {
+    font-size: 1.35rem;
+  }
+
+  .guide-step-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .guide-intro {
+    font-size: 1rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .guide-story-section {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .guide-story-number {
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+
+  .guide-story-panel {
+    padding: 1rem 1.1rem;
+  }
+
+  .guide-support-card:hover {
+    padding-right: 1rem;
+  }
+}
